@@ -6,7 +6,7 @@ import { useDebouncedCallback } from 'use-debounce';
 
 import css from './NotesPage.module.css';
 import type { Note, NoteTag } from '@/types/note';
-import { fetchNotes } from '@/lib/api';
+import { fetchNotes } from '@/lib/api/clientApi';
 
 import NoteList from '@/components/NoteList/NoteList';
 import Pagination from '@/components/Pagination/Pagination';

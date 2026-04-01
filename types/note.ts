@@ -1,6 +1,6 @@
 export type NoteTag = 'Todo' | 'Work' | 'Personal' | 'Meeting' | 'Shopping';
 
-export const noteTags: NoteTag[] = ['Todo', 'Work', 'Personal', 'Meeting', 'Shopping'];
+export const NOTE_TAGS: NoteTag[] = ['Todo', 'Work', 'Personal', 'Meeting', 'Shopping'];
 
 export interface Note {
   id: string;
@@ -8,5 +8,17 @@ export interface Note {
   content: string;
   createdAt: string;
   updatedAt: string;
+  tag: NoteTag;
+}
+
+export interface CreateNoteData {
+  title: string;
+  content: string;
+  tag: NoteTag;
+}
+
+export interface NoteDraft {
+  title: string;
+  content: string;
   tag: NoteTag;
 }

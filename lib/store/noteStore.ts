@@ -1,35 +1,38 @@
 import { create } from 'zustand';
-import { persist } from 'zustand/middleware';
-import { NoteTag } from '@/types/note';
+import { createJSONStorage, persist } from 'zustand/middleware';
+import type { NoteDraft } from '@/types/note';
 
-export type NoteDraft = {
-  title: string;
-  content: string;
-  tag: NoteTag;
-};
-
-type NoteDraftStore = {
-  draft: NoteDraft;
-  setDraft: (note: NoteDraft) => void;
-  clearDraft: () => void;
-};
-
-const initialDraft: NoteDraft = {
+export const initialDraft: NoteDraft = {
   title: '',
   content: '',
   tag: 'Todo',
 };
 
-export const useNoteDraftStore = create<NoteDraftStore>()(
+interface NoteStore {
+  draft: NoteDraft;
+  setDraft: (note: Partial<NoteDraft>) => void;
+  clearDraft: () => void;
+}
+
+export const useNoteStore = create<NoteStore>()(
   persist(
     set => ({
       draft: initialDraft,
+
       setDraft: note =>
-        set(() => ({
-          draft: note,
+        set(state => ({
+          draft: {
+            ...state.draft,
+            ...note,
+          },
         })),
-      clearDraft: () => set(() => ({ draft: initialDraft })),
+
+      clearDraft: () => set({ draft: initialDraft }),
     }),
-    { name: 'note-draft', partialize: state => ({ draft: state.draft }) }
+    {
+      name: 'notehub-draft',
+      storage: createJSONStorage(() => localStorage),
+      partialize: state => ({ draft: state.draft }),
+    }
   )
 );

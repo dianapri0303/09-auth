@@ -1,5 +1,5 @@
 import Link from 'next/link';
-import { noteTags } from '@/types/note';
+import { NOTE_TAGS } from '@/types/note';
 import css from './SidebarNotes.module.css';
 
 export default async function SidebarNotes() {
@@ -10,7 +10,7 @@ export default async function SidebarNotes() {
           All notes
         </Link>
       </li>
-      {noteTags.map(noteTag => (
+      {NOTE_TAGS.map(noteTag => (
         <li className={css.menuItem} key={noteTag}>
           <Link href={`/notes/filter/${noteTag}`} className={css.menuLink}>
             {noteTag}

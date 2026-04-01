@@ -5,16 +5,16 @@ import { useMutation, useQueryClient } from '@tanstack/react-query';
 import { useId } from 'react';
 
 import css from './NoteForm.module.css';
-import { noteTags, type NoteTag } from '@/types/note';
-import { createNote } from '@/lib/api';
-import { useNoteDraftStore } from '@/lib/store/noteStore';
+import { NOTE_TAGS, type NoteTag } from '@/types/note';
+import { createNote } from '@/lib/api/clientApi';
+import { useNoteStore } from '@/lib/store/noteStore';
 
 export default function NoteForm() {
   const id = useId();
   const router = useRouter();
   const queryClient = useQueryClient();
 
-  const { draft, setDraft, clearDraft } = useNoteDraftStore();
+  const { draft, setDraft, clearDraft } = useNoteStore();
 
   const { mutate, isPending } = useMutation({
     mutationFn: createNote,
@@ -28,7 +28,9 @@ export default function NoteForm() {
   const handleChange = (
     e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement | HTMLSelectElement>
   ) => {
-    setDraft({ ...draft, [e.target.name]: e.target.value });
+    setDraft({
+      [e.target.name]: e.target.value,
+    });
   };
 
   const handleSubmit = (e: React.FormEvent<HTMLFormElement>) => {
@@ -75,7 +77,7 @@ export default function NoteForm() {
           onChange={handleChange}
           className={css.select}
         >
-          {noteTags.map(tag => (
+          {NOTE_TAGS.map(tag => (
             <option key={tag} value={tag}>
               {tag}
             </option>
